@@ -36,6 +36,7 @@ END;
 
 **Expected Output:**  
 Greater number is: 80
+<img width="473" height="362" alt="image" src="https://github.com/user-attachments/assets/9737b977-91f8-4d21-a8c5-a01602dc8638" />
 
 ---
 
@@ -49,6 +50,7 @@ Greater number is: 80
 
 **Expected Output:**  
 Sum of first 10 natural numbers is: 55
+<img width="471" height="351" alt="image" src="https://github.com/user-attachments/assets/ab67775d-42d0-4bc1-a6f3-97c59891f2e5" />
 
 ---
 
@@ -63,6 +65,7 @@ Sum of first 10 natural numbers is: 55
 **Expected Output:**  
 n = 7  
 Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
+<img width="475" height="350" alt="image" src="https://github.com/user-attachments/assets/1a8a74b3-c6ba-4118-b82a-002f4f04e241" />
 
 ---
 
@@ -76,6 +79,7 @@ Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8
 **Expected Output:**  
 n = 1535  
 Reversed number is 5351
+<img width="473" height="353" alt="image" src="https://github.com/user-attachments/assets/f2818197-bc33-45f9-aa4e-362551dd4844" />
 
 ---
 
@@ -89,6 +93,7 @@ Reversed number is 5351
 **Expected Output:**  
 a = 10, b = 9, c = 15  
 Largest of three number is 15
+<img width="473" height="355" alt="image" src="https://github.com/user-attachments/assets/008f0c68-c300-4380-8606-515350cf5f22" />
 
 ## RESULT
 Thus, the PL/SQL programs using variables, conditionals, and loops were executed successfully.
