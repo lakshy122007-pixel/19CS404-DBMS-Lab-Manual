@@ -123,6 +123,7 @@ END;
 ```
 **Output:**  
 The program should display the employee details or an error message.
+
 <img width="474" height="367" alt="image" src="https://github.com/user-attachments/assets/da10ace6-ae93-45af-9b10-cc8fbd827e2b" />
 
 ---
@@ -173,6 +174,7 @@ END;
 
 **Output:**  
 The program should display the employee details within the specified salary range or an error message if no data is found.
+
 <img width="474" height="361" alt="image" src="https://github.com/user-attachments/assets/07c5833b-2463-4512-9f2e-78fd0f8b2bbe" />
 
 ---
@@ -221,6 +223,7 @@ END;
 ```
 **Output:**  
 The program should display employee names with their department numbers or the appropriate error message if no data is found.
+
 <img width="474" height="368" alt="image" src="https://github.com/user-attachments/assets/8fb66145-4324-447c-8c0a-a963bd322f08" />
 
 ---
@@ -278,6 +281,7 @@ END;
 ```
 **Output:**  
 The program should display employee records or the appropriate error message if no data is found.
+
 <img width="475" height="362" alt="image" src="https://github.com/user-attachments/assets/e5fc11c0-284d-4739-a317-6eaf1b58482a" />
 
 ---
@@ -334,6 +338,7 @@ END;
 ```
 **Output:**  
 The program should update employee salaries and display a message, or it should display an error message if no data is found.
+
 <img width="478" height="365" alt="image" src="https://github.com/user-attachments/assets/14ae71ad-d2ae-41b9-9948-83ede93b4dc7" />
 
 ---
