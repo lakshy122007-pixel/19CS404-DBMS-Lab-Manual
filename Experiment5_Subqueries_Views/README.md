@@ -38,123 +38,153 @@ DROP VIEW view_name;
 
 **Question 1**
 --
--- Paste Question 1 here
+-- Write the SQL query that achieves the selection of the "name" column from the "salesman" table (aliased as "s"), the "cust_name," "city," "grade," and "salesman_id" columns from the "customer" table (aliased as "c"), with a left join on the "salesman_id" column and a condition filtering for salesman_id values that have more than one associated customer.
+
+
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT s.name,c.cust_name,c.city,c.grade,c.salesman_id FROM Salesman s
+LEFT JOIN Customer c ON s.salesman_id=c.salesman_id WHERE
+s.salesman_id IN (SELECT salesman_id FROM Customer GROUP BY salesman_id HAVING COUNT(*)>1);
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="565" height="314" alt="image" src="https://github.com/user-attachments/assets/33f723d1-2e66-4436-8143-4b7d23909142" />
 
 **Question 2**
 ---
--- Paste Question 2 here
+-- SQL statement to generate a report with customer name, city, order number, order date, order amount, salesperson name, and commission to determine if any of the existing customers have not placed orders or if they have placed orders through their salesman or by themselves.
+
+
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT c.cust_name,c.city,o.ord_no,o.ord_date,o.purch_amt AS 'Order Amount',s.name,s.commission FROM customer c
+LEFT JOIN orders o ON c.customer_id=o.customer_id LEFT JOIN salesman s ON o.salesman_id=s.salesman_id;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="560" height="358" alt="image" src="https://github.com/user-attachments/assets/4d4efdfb-2482-4dfd-a6e1-f45a4547785b" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+-- From the following tables write a SQL query to display the customer name, customer city, grade, salesman, salesman city. The results should be sorted by ascending customer_id.
+
+
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT c.cust_name,c.city,c.grade,s.name AS 'Salesman',s.city FROM customer c
+JOIN salesman s ON c.salesman_id=s.salesman_id ORDER BY customer_id;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="565" height="365" alt="image" src="https://github.com/user-attachments/assets/117ea16a-6d42-4026-8e49-135261620539" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+-- Write the SQL query that achieves the selection of the date of birth from the "patients" table (aliased as "p") and all columns from the "appointments" table (aliased as "a"), with an inner join on the "patient_id" column and a condition filtering for patients with the first name 'Alice'.
+
+PATIENTS TABLE:ATTRIBUTES - patient_id, first_name, last_name, date_of_birth, admission_date, discharge_date, doctor_id APPOINTMENTS TABLE:ATTRIBUTES - appointment_id, patient_id, doctor_id, appointment_date
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT p.date_of_birth,a.appointment_id,a.patient_id,a.doctor_id,a.appointment_date FROM PATIENTS p
+INNER JOIN APPOINTMENTS a ON p.patient_id=a.patient_id WHERE p.first_name='Alice';
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="568" height="190" alt="image" src="https://github.com/user-attachments/assets/f1051427-a874-453e-a52c-ecea8a510719" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+-- Write the SQL query that achieves the selection of the first name from the "patients" table (aliased as "patient_name"), with an inner join on the "patient_id" column and a condition filtering for test results with the test name 'Blood Pressure'.
+
+PATIENTS TABLE:ATTRIBUTES - patient_id, first_name, last_name, date_of_birth, admission_date, discharge_date, doctor_id TEST_RESULT TABLES:ATTRIBUTES - result_id, patient_id, test_name, result, test_date
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT p.first_name AS 'patient_name' FROM PATIENTS p
+INNER JOIN TEST_RESULTS t ON p.patient_id=t.patient_id WHERE t.test_name='Blood Pressure';
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="223" height="237" alt="image" src="https://github.com/user-attachments/assets/93449631-6df7-45bf-9027-9a024fb0d02f" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+-- Write a SQL statement to join the tables salesman, customer and orders so that the same column of each table appears once and only the relational rows are returned.
+
+Sample table: orders,customer,salesman
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT o.ord_no,o.purch_amt,o.ord_date,c.cust_name,c.city AS 'customer_city',c.grade,s.name AS 'salesman_name',s.city AS 'salesman_city',s.commission
+FROM orders o JOIN customer c ON o.customer_id=c.customer_id JOIN salesman s ON c.salesman_id=s.salesman_id;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="564" height="278" alt="image" src="https://github.com/user-attachments/assets/e84a42db-9568-446f-a831-139934d941b0" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+-- Write the SQL query that achieves the selection of all columns from the "patients" table (aliased as "p"), with an inner join on the "patient_id" column and a condition filtering for test results with a test date between '2024-03-01' and '2024-03-31'.
+
+PATIENTS TABLE:ATTRIBUTES - patient_id, first_name, last_name, date_of_birth, admission_date, discharge_date, doctor_id TEST_RESULT TABLES:ATTRIBUTES - result_id, patient_id, test_name, result, test_date
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT p.patient_id,p.first_name,p.last_name,p.date_of_birth,p.admission_date,p.discharge_date,p.doctor_id FROM PATIENTS p
+INNER JOIN TEST_RESULTS t ON p.patient_id=t.patient_id WHERE t.test_date BETWEEN '2024-03-01' AND '2024-03-31';
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="564" height="167" alt="image" src="https://github.com/user-attachments/assets/d56e4c22-a124-4715-b719-5f50397b7d53" />
 
 **Question 8**
 ---
--- Paste Question 8 here
+-- Write the SQL query that achieves the selection of the "name" column from the "salesman" table (aliased as "s"), with a left join on the "salesman_id" column and a condition filtering for customers in the city 'London'.
+
+
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT s.name FROM salesman s LEFT JOIN customer c ON s.salesman_id=c.salesman_id WHERE c.city='London';
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="193" height="242" alt="image" src="https://github.com/user-attachments/assets/9e958e55-8a3d-4a94-9ea5-a110a23bd4b9" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+-- From the following tables write a SQL query to find those orders where the order amount exists between 500 and 2000. Return ord_no, purch_amt, cust_name, city.
+
+Sample table: customer,orders
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT o.ord_no,o.purch_amt,c.cust_name,c.city FROM orders o
+JOIN  customer c ON o.customer_id=c.customer_id WHERE o.purch_amt BETWEEN 500 AND 2000;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="556" height="216" alt="image" src="https://github.com/user-attachments/assets/8f992b2a-6014-44d1-bee9-24d8a4627348" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+-- Write a SQL statement to make a report with customer name, city, order number, order date, and order amount in ascending order according to the order date to determine whether any of the existing customers have placed an order or not.
+
+Sample table: orders,customer
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT c.cust_name,c.city,o.ord_no,o.ord_date,o.purch_amt AS 'Order Amount' FROM customer c
+LEFT OUTER JOIN orders o ON c.customer_id=o.customer_id ORDER BY o.ord_date;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="568" height="398" alt="image" src="https://github.com/user-attachments/assets/ce12c76f-656a-4a7c-96a6-1f0b5862a490" />
 
 
 ## RESULT
