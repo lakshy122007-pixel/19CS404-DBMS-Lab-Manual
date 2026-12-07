@@ -47,43 +47,63 @@ SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
 --
--- Paste Question 1 here
+-- Question: Create a STUDENT table and insert one student record.
 
 ```sql
--- Paste your SQL code below for Question 1
+CREATE TABLE STUDENT (
+    ID NUMBER,
+    NAME VARCHAR2(20),
+    AGE NUMBER,
+    DEPT VARCHAR2(20)
+);
+
+INSERT INTO STUDENT
+VALUES (1, 'Arun', 19, 'AIML');
+
+SELECT * FROM STUDENT;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="938" height="413" alt="image" src="https://github.com/user-attachments/assets/85d97891-ce49-42dc-a2e2-8c18144a3caa" />
 
 **Question 2**
 ---
--- Paste Question 2 here
+-- Question: Insert three student records into STUDENT.
 
 ```sql
--- Paste your SQL code below for Question 2
+INSERT ALL
+INTO STUDENT VALUES (2, 'Ravi', 20, 'CSE')
+INTO STUDENT VALUES (3, 'Priya', 19, 'AIML')
+INTO STUDENT VALUES (4, 'Sam', 21, 'IT')
+SELECT * FROM DUAL;
+
+SELECT * FROM STUDENT;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="464" height="309" alt="image" src="https://github.com/user-attachments/assets/1358df15-d9de-49f3-91d3-fdbb14d8bc22" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+-- Question: Update the age of student with ID 1 to 20.
 
 ```sql
--- Paste your SQL code below for Question 3
+UPDATE STUDENT
+SET AGE = 20
+WHERE ID = 1;
+
+SELECT * FROM STUDENT;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="933" height="355" alt="image" src="https://github.com/user-attachments/assets/7cfc2957-dfc7-4021-b8b1-e3002d546133" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+-- Question: Delete the student whose ID is 4.
 
 ```sql
 -- Paste your SQL code below for Question 4
@@ -91,79 +111,97 @@ SELECT column1, column2 FROM table_name WHERE condition;
 
 **Output:**
 
-![Output4](output.png)
+<img width="914" height="171" alt="image" src="https://github.com/user-attachments/assets/68d9739a-1235-4dca-a3f5-36e9cc44f832" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+-- Question: Display all records from the STUDENT table.
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT * FROM STUDENT;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="914" height="171" alt="image" src="https://github.com/user-attachments/assets/68d9739a-1235-4dca-a3f5-36e9cc44f832" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+-- Question: Display only student names and departments.
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT NAME, DEPT
+FROM STUDENT;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="917" height="103" alt="image" src="https://github.com/user-attachments/assets/f1d75eea-3b67-4d68-84f3-c716eea78f13" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+-- Question: Display students whose age is greater than 19.
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT * FROM STUDENT
+WHERE AGE > 19;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="907" height="42" alt="image" src="https://github.com/user-attachments/assets/da260aa4-7783-4711-a093-82ae8657f2af" />
 
 **Question 8**
 ---
--- Paste Question 8 here
+-- Question: Update the age and department of student ID 2.
 
 ```sql
--- Paste your SQL code below for Question 8
+UPDATE STUDENT
+SET AGE = 21, DEPT = 'AIML'
+WHERE ID = 2;
+
+SELECT * FROM STUDENT;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="915" height="83" alt="image" src="https://github.com/user-attachments/assets/c6babd1a-bb0a-4f0c-8618-4f2ca64681e4" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+-- Question: Copy all records from STUDENT into STUDENT_BACKUP.
 
 ```sql
--- Paste your SQL code below for Question 9
+CREATE TABLE STUDENT_BACKUP (
+    ID NUMBER,
+    NAME VARCHAR2(20),
+    AGE NUMBER,
+    DEPT VARCHAR2(20)
+);
+
+INSERT INTO STUDENT_BACKUP
+SELECT * FROM STUDENT;
+
+SELECT * FROM STUDENT_BACKUP;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="939" height="154" alt="image" src="https://github.com/user-attachments/assets/eddfd35c-068d-4b5e-9dcf-796bdaa8469c" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+-- Question: Delete all records from STUDENT_BACKUP.
 
 ```sql
--- Paste your SQL code below for Question 10
+DELETE FROM STUDENT_BACKUP;
+
+SELECT * FROM STUDENT_BACKUP;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="476" height="59" alt="image" src="https://github.com/user-attachments/assets/a1d50bc2-81f6-4cd1-a98f-0d4a696a6b38" />
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
