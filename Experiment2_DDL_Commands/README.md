@@ -105,123 +105,169 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
+-- Question: Create a table named STUDENT with Roll_No, Name, Age and Department.
 
 ```sql
--- Paste your SQL code below for Question 1
+CREATE TABLE STUDENT (
+    Roll_No NUMBER PRIMARY KEY,
+    Name VARCHAR2(20),
+    Age NUMBER,
+    Department VARCHAR2(20)
+);
 ```
 
 **Output:**
-
-![Output1](output.png)
+<img width="947" height="251" alt="image" src="https://github.com/user-attachments/assets/d5ba1482-40a9-42ba-9419-e104374d63c4" />
 
 **Question 2**
 ---
--- Paste Question 2 here
+--Question 2: Add an Address column to the STUDENT table.
 
 ```sql
--- Paste your SQL code below for Question 2
+ALTER TABLE STUDENT
+ADD Address VARCHAR2(30);
+
+DESC STUDENT;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="946" height="266" alt="image" src="https://github.com/user-attachments/assets/5743eb8c-1402-4fda-aed3-ae5ad95256cd" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+-- Question 3: Change the size of the Name column to 40.
 
 ```sql
--- Paste your SQL code below for Question 3
+ALTER TABLE STUDENT
+MODIFY Name VARCHAR2(40);
+
+DESC STUDENT;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="487" height="79" alt="image" src="https://github.com/user-attachments/assets/20fd8727-1896-4ff5-87ec-58afb8f215cb" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+-- Question 4: Rename the Department column to Course.
 
 ```sql
--- Paste your SQL code below for Question 4
+-- ALTER TABLE STUDENT
+RENAME COLUMN Department TO Course;
+
+DESC STUDENT;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="945" height="280" alt="image" src="https://github.com/user-attachments/assets/94640b8c-1e48-4dcd-a81c-1efc63a672ae" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+-- Question 5: Remove the Address column from STUDENT.
 
 ```sql
--- Paste your SQL code below for Question 5
+ALTER TABLE STUDENT
+DROP COLUMN Address;
+
+DESC STUDENT;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="943" height="299" alt="image" src="https://github.com/user-attachments/assets/cc4d7c6f-96e9-4985-a1a7-1770e8fe5091" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+-- Question 6: Create an EMPLOYEE table with Employee_ID as primary key, Name as NOT NULL and Email as UNIQUE.
 
 ```sql
--- Paste your SQL code below for Question 6
+CREATE TABLE EMPLOYEE (
+    Employee_ID NUMBER PRIMARY KEY,
+    Name VARCHAR2(30) NOT NULL,
+    Email VARCHAR2(40) UNIQUE
+);
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="946" height="294" alt="image" src="https://github.com/user-attachments/assets/27d45451-7a8e-44ac-ba80-1c168f30c54e" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+-- Question: Create a PRODUCT table where price must be greater than 0.
 
 ```sql
--- Paste your SQL code below for Question 7
+CREATE TABLE PRODUCT (
+    Product_ID NUMBER PRIMARY KEY,
+    Product_Name VARCHAR2(30),
+    Price NUMBER CHECK (Price > 0)
+);
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="937" height="360" alt="image" src="https://github.com/user-attachments/assets/2287868a-c3f9-44f7-95ab-bf8577209757" />
 
 **Question 8**
 ---
--- Paste Question 8 here
+-- Question 8: Create a CUSTOMER table with City having a default value of Chennai.
 
 ```sql
--- Paste your SQL code below for Question 8
+CREATE TABLE CUSTOMER (
+    Customer_ID NUMBER PRIMARY KEY,
+    Name VARCHAR2(30),
+    City VARCHAR2(20) DEFAULT 'Chennai'
+);
+
+INSERT INTO CUSTOMER (Customer_ID, Name)
+VALUES (1, 'Arun');
+
+SELECT * FROM CUSTOMER;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="932" height="202" alt="image" src="https://github.com/user-attachments/assets/f9a660fa-c494-4e11-8697-c678f7e63a27" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+-- Question 9: Create DEPARTMENT and STAFF tables with Department_ID as a foreign key.
 
 ```sql
--- Paste your SQL code below for Question 9
+CREATE TABLE DEPARTMENT (
+    Dept_ID NUMBER PRIMARY KEY,
+    Dept_Name VARCHAR2(30)
+);
+
+CREATE TABLE STAFF (
+    Staff_ID NUMBER PRIMARY KEY,
+    Staff_Name VARCHAR2(30),
+    Dept_ID NUMBER,
+    FOREIGN KEY (Dept_ID)
+    REFERENCES DEPARTMENT(Dept_ID)
+);
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="486" height="164" alt="image" src="https://github.com/user-attachments/assets/75503ec0-e62f-4025-a296-7e2e9470a3b3" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+-- Question 10: Rename CUSTOMER table to CLIENT and then drop it.
 
 ```sql
--- Paste your SQL code below for Question 10
+RENAME CUSTOMER TO CLIENT;
+
+DROP TABLE CLIENT;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="473" height="233" alt="image" src="https://github.com/user-attachments/assets/e9023890-0950-4e13-8a29-2286a839ba24" />
 
 
 ## RESULT
